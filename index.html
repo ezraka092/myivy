@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be Mine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      max-width: 420px;
+      position: relative;
+      z-index: 2;
+    }
+    button {
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+    .yes {
+      background: #ff6b81;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+    }
+    .no {
+      background: #ccc;
+      color: black;
+      padding: 8px 15px;
+      font-size: 12px;
+      position: absolute;
+    }
+
+    .heart {
+      position: absolute;
+      top: -10px;
+      color: #ff6b81;
+      animation: fall linear infinite;
+      font-size: 20px;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+  <source src="heaven.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="container">
+  <h2 id="question">Will you be mine?</h2>
+  <div id="buttons">
+    <button id="yesBtn" class="yes" onclick="yesPage()">Yes</button>
+    <button id="noBtn" class="no" onmouseover="moveNo()" onclick="noPage()">No</button>
+  </div>
+  <p id="result"></p>
+</div>
+
+<script>
+let level = 0;
+let message = `My Ivy,
+
+In the quiet spaces between moments, there is always a thought that returns—soft, constant, and unwavering. It finds its way back to you.
+
+There is something about your presence that lingers, like a melody that refuses to fade. Not loud, not demanding—just enough to be felt in the smallest corners of the day. In passing glances, in unfinished sentences, in the silence that somehow feels full.
+
+Affection, perhaps, is too simple a word. What rests here feels deeper—something patient, something certain. A quiet devotion that does not need to prove itself, because it simply exists.
+
+If ever there comes a time when the world feels too heavy, I hope you remember this: somewhere, within the ordinary flow of days, there is someone who holds you gently in thought, without condition, without end.
+
+Yours, in all the unspoken ways.`;
+
+function typeWriter(text, i = 0) {
+  const result = document.getElementById("result");
+  if (i < text.length) {
+    result.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+    setTimeout(() => typeWriter(text, i + 1), 30);
+  }
+}
+
+function yesPage() {
+  document.getElementById("question").innerText = "";
+  document.getElementById("buttons").style.display = "none";
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("bgm").play();
+  typeWriter(message);
+
+  // add button after typing
+  setTimeout(() => {
+    const btn = document.createElement("a");
+    btn.href = "https://t.me/+4tgQzGipZcs4NjE1";
+    btn.innerText = "Open My Letter 💌";
+    btn.style.display = "inline-block";
+    btn.style.marginTop = "20px";
+    btn.style.padding = "10px 20px";
+    btn.style.background = "#ff6b81";
+    btn.style.color = "white";
+    btn.style.borderRadius = "8px";
+    btn.style.textDecoration = "none";
+    btn.style.fontWeight = "bold";
+    document.getElementById("result").appendChild(document.createElement("br"));
+    document.getElementById("result").appendChild(btn);
+  }, message.length * 30 + 500);
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  const container = document.getElementById("container");
+
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+
+  const randX = Math.random() * maxX;
+  const randY = Math.random() * maxY;
+
+  noBtn.style.left = randX + "px";
+  noBtn.style.top = randY + "px";
+}
+
+function noPage() {
+  level++;
+
+  const question = document.getElementById("question");
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+
+  if(level === 1) {
+    question.innerText = "Please, be mine?";
+  } else if(level === 2) {
+    question.innerText = "Pretty please?";
+  } else if(level === 3) {
+    question.innerText = "Just say yes...";
+  } else {
+    question.innerText = "Last time asking... be mine?";
+  }
+
+  let yesSize = 16 + (level * 8);
+  yesBtn.style.fontSize = yesSize + "px";
+  yesBtn.style.padding = (12 + level * 6) + "px " + (25 + level * 10) + "px";
+
+  let noSize = Math.max(8, 14 - level * 2);
+  noBtn.style.fontSize = noSize + "px";
+  noBtn.style.padding = Math.max(4, 10 - level) + "px " + Math.max(6, 15 - level * 2) + "px";
+}
+
+// generate falling hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
